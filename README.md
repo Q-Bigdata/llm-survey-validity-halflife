@@ -2,6 +2,8 @@
 
 Replication package for the manuscript *Retrospective benchmarks overstate how well language models estimate current survey statistics*.
 
+> **Permanent archival snapshot (`v1.0.0`):** [https://doi.org/10.5281/zenodo.25623576](https://doi.org/10.5281/zenodo.25623576) (Zenodo Version DOI; Concept DOI: [10.5281/zenodo.25623575](https://doi.org/10.5281/zenodo.25623575)).
+
 > **Synthetic-data notice:** Files under `raw_model_responses/`, `cross_developer/`, and `derived_data/scored/pred_*.csv` contain synthetic model estimates generated for a benchmark study. Do not use or cite them as human survey data.
 
 ## Repository Layout
