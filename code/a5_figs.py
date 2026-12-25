@@ -39,7 +39,8 @@ def fig1():
         if np.isfinite(st): ax.scatter(t2d(st), i, s=22, marker='v', color=GREY, zorder=2)
     for d, lab in [('2021-11-01', '2021\nGSS'), ('2023-05-17', '2022\nGSS'), ('2025-05-22', '2024\nGSS')]:
         ax.axvline(pd.Timestamp(d), ls='--', lw=0.8, color=PRE_C)
-        ax.text(pd.Timestamp(d), -1.0, lab, va='bottom', ha='center', fontsize=7, color=PRE_C)
+        ax.text(pd.Timestamp(d), -1.0, lab, va='bottom', ha='center', fontsize=7, color=PRE_C,
+                bbox=dict(facecolor='white', edgecolor='none', pad=0.8, alpha=0.85))
     ax.axvspan(pd.Timestamp('2023-01-01'), pd.Timestamp('2026-10-01'), color='#EEEEEE', zorder=0)
     ax.text(pd.Timestamp('2023-02-15'), len(m) - 0.35, 'monthly targets', fontsize=7, color=GREY, va='center')
     ax.set_yticks(range(len(m))); ax.set_yticklabels(m.label); ax.set_ylim(len(m), -2.6)
@@ -59,7 +60,7 @@ def fig1():
     ax.axhline(0, color=GREY, lw=0.6); ax.axvline(0, color=PRE_C, lw=0.8, ls='--')
     est = RG['did_main']; ax.set_xlabel('Cutoff minus 2024 GSS release (days)'); ax.set_ylabel('Change in MAE,\n2022 to 2024 (pp)')
     ax.set_title(f"No detectable difference: {est['est']:+.2f} pp [{est['ci'][0]:+.2f}, {est['ci'][1]:+.2f}]")
-    ax.set_ylim(-0.3, 1.7); ax.set_xlim(-150, 640); ax.legend(loc='upper right', ncol=1, fontsize=7, handletextpad=0.1, borderaxespad=0.0)
+    ax.set_ylim(-0.3, 2.45); ax.set_xlim(-150, 620); ax.legend(loc='upper right', ncol=1, fontsize=6.8, handletextpad=0.15, borderaxespad=0.2)
     # C placebo pairs
     ax = fig.add_subplot(gs[1, 1]); letter(ax, 'C', dx=-0.42)
     rows = []
@@ -73,7 +74,7 @@ def fig1():
     # D monthly specifications
     ax = fig.add_subplot(gs[2, 1]); letter(ax, 'D', dx=-0.42)
     sk = RM['twfe_step_kink']; st = RM['staggered_not_yet_treated_reliable']
-    rows2 = [('within model\n(published)', R['mon_step_at_cutoff']['est'], R['mon_step_at_cutoff']['ci']),
+    rows2 = [('within model\n(unadjusted)', R['mon_step_at_cutoff']['est'], R['mon_step_at_cutoff']['ci']),
              ('calendar FE,\nreliable cutoff', sk['k|az']['step'], sk['k|az']['step_ci']),
              ('calendar FE,\ntraining cutoff', sk['k_train|az']['step'], sk['k_train|az']['step_ci']),
              ('not-yet-treated,\nmonths 0-2', st['e 0-2']['est'], st['e 0-2']['ci'])]
@@ -86,14 +87,16 @@ def fig1():
 # ============================================================== Fig 2: recent GSS waves
 GEM_C, GPT_C = '#1B7F5F', '#6A3D9A'
 XF = json.load(open(f'{W}/results_rev/rev_crossfamily.json')) if os.path.exists(f'{W}/results_rev/rev_crossfamily.json') else None
-def end_labels(ax, pts, gap):
+def end_labels(ax, pts, gap, x_text=None):
     # pts: list of (x, y, text, color); spreads labels vertically so that they are at least `gap` apart (data units)
     pts = sorted(pts, key=lambda t: t[1]); ys = [p[1] for p in pts]
     for i in range(1, len(ys)):
         if ys[i] - ys[i - 1] < gap: ys[i] = ys[i - 1] + gap
     for (x, y, t, c), yl in zip(pts, ys):
-        ax.annotate(t, (x, y), xytext=(x + 0.25, yl), textcoords='data', fontsize=6.5, color=c, va='center',
-                    arrowprops=dict(arrowstyle='-', color=c, lw=0.4, shrinkA=0, shrinkB=2) if abs(yl - y) > gap * 0.3 else None)
+        xt = x_text if x_text is not None else (x + 0.25)
+        need_arrow = abs(yl - y) > gap * 0.3 or (x_text is not None and abs(xt - x) > 0.35)
+        ax.annotate(t, (x, y), xytext=(xt, yl), textcoords='data', fontsize=6.5, color=c, va='center',
+                    arrowprops=dict(arrowstyle='-', color=c, lw=0.45, shrinkA=0, shrinkB=2) if need_arrow else None)
 def xf_wave_mae():
     gn = pd.read_csv(f'{W}/results_rev/xf_pred_gss_cli.csv'); tg = pd.read_csv(f'{W}/truth_gss.csv'); T = tg[tg.group == 'all'].set_index(['var', 'year']).truth
     gn['ae'] = (gn['all'] - [T.get((v, y), np.nan) for v, y in zip(gn['var'], gn.year)]).abs()
@@ -182,22 +185,22 @@ def fig3():
         ax.errorbar(r['diff'], i, xerr=[[r['diff'] - c[0]], [c[1] - r['diff']]], fmt='o', color=PRE_C if win else GREY, ms=3.5, lw=0.8)
     ax.axvline(0, color=GREY, lw=0.6); ax.set_xscale('symlog', linthresh=0.5); ax.set_yticks(y); ax.set_yticklabels(pm.label); ax.invert_yaxis()
     ax.set_xticks([-1, 0, 1, 10]); ax.set_xticklabels(['-1', '0', '1', '10'])
-    ax.set_xlabel('Model minus persistence MSE (SD$^2$)'); ax.set_title('Monthly: persistence better\nfor 11 of 14 (4 clearly)')
+    ax.set_xlabel('Model minus persistence\nMSE (SD$^2$)'); ax.set_title('Monthly: persistence better\nfor 11 of 14 (4 clearly)')
     return fig
 # ============================================================== Fig 4: volatility does not forecast error growth
 def fig4():
-    fig, axs = plt.subplots(1, 3, figsize=(FW, 2.8), gridspec_kw=dict(wspace=1.3, width_ratios=[1, 0.7, 1.1]))
+    fig, axs = plt.subplots(1, 3, figsize=(FW, 2.85), gridspec_kw=dict(wspace=1.45, width_ratios=[1.0, 0.72, 1.1]))
     ax = axs[0]; letter(ax, 'A')
     eb = pd.DataFrame(RM['excess_vs_drift_by_bin'])
     x = np.arange(len(eb))
-    ax.plot(x, eb.pred_drift, '-s', color=GREY, ms=3.5, label='predicted from 2013-2022 drift')
+    ax.plot(x, eb.pred_drift, '-s', color=GREY, ms=3.5, label='predicted\n(2013-2022 drift)')
     ax.plot(x, eb.obs_excess, '-o', color=STRONG_C, ms=3.5, label='observed')
     ax.axhline(0, color=GREY, lw=0.6); ax.set_xticks(x); ax.set_xticklabels(eb.hb, rotation=45, ha='right'); ax.set_xlabel('Months from cutoff to release')
-    ax.set_ylabel('Rise in MSE above own pre-cutoff\nerror (SD$^2$)'); ax.set_title('Monthly error grows far less\nthan drift predicts'); ax.legend(loc='lower left', fontsize=7, handletextpad=0.3, borderaxespad=0)
+    ax.set_ylabel('Rise in MSE above own pre-cutoff\nerror (SD$^2$)'); ax.set_title('Monthly error grows far less\nthan drift predicts'); ax.set_ylim(-0.75, 2.25); ax.legend(loc='upper left', fontsize=6.5, handletextpad=0.3, borderaxespad=0.15, labelspacing=0.35)
     ax = axs[1]; letter(ax, 'B')
     fc = RM['law_forecast_comparison']['series_bin']
     names = [k for k in fc if k.startswith('F')]
-    short = {'F1': 'pooled + drift (published)', 'F2': 'pooled, no growth', 'F3': 'own + drift', 'F4': 'own, no growth', 'F5': 'own + (1-$\\beta$)$^2$ drift', 'F6': 'own + common trend', 'F7': 'own + pre-2020 drift'}
+    short = {'F1': 'pooled + drift', 'F2': 'pooled, no growth', 'F3': 'own + drift', 'F4': 'own, no growth', 'F5': 'own + (1-$\\beta$)$^2$ drift', 'F6': 'own + common trend', 'F7': 'own + pre-2020 drift'}
     for i, k in enumerate(names):
         v = fc[k]; e = v.get('sq_log_loss_minus_F4')
         if e is None: ax.scatter(0, i, marker='D', color='black', s=16, zorder=3); continue
@@ -208,7 +211,7 @@ def fig4():
     ax = axs[2]; letter(ax, 'C')
     hl = pd.read_csv(f'{W}/results_rev/gss_halflife_by_tier.csv')
     old = pd.read_csv(f'{W}/results/gss_halflife_items2.csv')
-    ax.scatter(old.v2, old.inc_strong, s=7, color='#C9C9C9', label='drift 1990-2022 (published)', zorder=2)
+    ax.scatter(old.v2, old.inc_strong, s=7, color='#C9C9C9', label='drift 1990-2022 (overlapping)', zorder=2)
     ax.scatter(hl.v2, hl.inc_strong, s=9, color=STRONG_C, label='drift 1990-2016 (before outcomes)', zorder=3)
     ax.set_xscale('log'); ax.axhline(0, color=GREY, lw=0.6)
     for lab, src in [('conarmy', old), ('marblk', hl), ('liveblks', hl)]:
@@ -217,7 +220,7 @@ def fig4():
     lv = RG['gss_law_variants']; a = lv['v1990_2022_deff1.5 (published)|inc_strong']; b = lv['v1990_2016_design|inc_strong']
     ax.set_xticks([0.1, 1, 10, 100]); ax.set_xticklabels(['0.1', '1', '10', '100'])
     ax.set_xlabel('Drift volatility (pp$^2$/year)'); ax.set_ylabel('Recent minus mature squared\nerror, most accurate (pp$^2$)')
-    ax.set_title(f"GSS: no gradient with disjoint\nwindows (rho {b['spearman']:.2f} vs {a['spearman']:.2f})"); ax.legend(loc='upper left', fontsize=7, handletextpad=0.2, borderaxespad=0)
+    ax.set_title(f"GSS: no gradient with disjoint\nwindows ($\\rho$ = {b['spearman']:.2f} vs {a['spearman']:.2f})"); ax.legend(loc='upper left', fontsize=7, handletextpad=0.2, borderaxespad=0)
     ax.set_ylim(min(-160, ax.get_ylim()[0]), max(ax.get_ylim()[1], 520))
     return fig
 # ============================================================== Supplementary figures
@@ -249,7 +252,7 @@ def figS2():
         small = a.n < 20
         ax.scatter(a.kb[~small], a.z2[~small], s=8, color=STRONG_C, zorder=3); ax.scatter(a.kb[small], a.z2[small], s=10, facecolor='white', edgecolor=STRONG_C, zorder=3)
         ax.axvline(0, color=PRE_C, ls='--', lw=0.7); ax.set_title(s, fontsize=7.5); ax.set_ylim(bottom=0)
-    for ax in axs[-1]: ax.set_xlabel('Months, cutoff to release')
+    for ax in axs[-1]: ax.set_xlabel('Months, cutoff\nto release')
     for ax in axs[:, 0]: ax.set_ylabel('MSE (SD$^2$)')
     return fig
 def figS3():
@@ -276,11 +279,12 @@ def figS4():
     ax.set_xlabel('Mean |replicate 1 - replicate 2| (pp)'); ax.set_title('Repeatability by model')
     return fig
 def figS5():
-    fig, axs = plt.subplots(1, 3, figsize=(FW, 2.6), gridspec_kw=dict(wspace=0.45))
+    fig, axs = plt.subplots(1, 3, figsize=(FW, 2.6), gridspec_kw=dict(wspace=0.52))
     for ax, tag, L in [(axs[0], 'reliable', 'A'), (axs[1], 'training', 'B')]:
         letter(ax, L); a = pd.read_csv(f'{W}/results_rev/mon_staggered_att_{tag}.csv')
         ax.plot(a.e, a.att, '-o', ms=2.5, color=STRONG_C, lw=1); ax.axhline(0, color=GREY, lw=0.6); ax.axvline(-0.5, color=PRE_C, ls='--', lw=0.8)
-        ax.set_xlabel('Months since first post-cutoff target'); ax.set_ylabel('Change in |error| vs not-yet-treated\n(series SD)')
+        ax.set_xlabel('Months since first post-cutoff target')
+        if L == 'A': ax.set_ylabel('Change in |error| vs not-yet-treated\n(series SD)')
         ax.set_title(f'Not-yet-treated comparison,\n{tag} cutoff')
     ax = axs[2]; letter(ax, 'C')
     for (name, v), c, mk in zip(RM['balanced_cohorts'].items(), [STRONG_C, PRE_C], ['o', 's']):
@@ -328,19 +332,19 @@ def figS8():
     for j, d in enumerate(data):
         x = np.random.default_rng(1).normal(j, 0.07, len(d)); ax.scatter(x, d, s=5, alpha=0.5, color=[STRONG_C, WEAK_C, GREY][j], lw=0)
         ax.plot([j - 0.25, j + 0.25], [np.median(d)] * 2, color='black', lw=1.5)
-    ax.set_xticks(range(3)); ax.set_xticklabels(['seven most\naccurate', 'other\nseven', 'published\ndefinition']); ax.set_yticks([-1, 0, 1, 2, 3]); ax.set_yticklabels(['0.1', '1', '10', '100', '>=1000'])
+    ax.set_xticks(range(3)); ax.set_xticklabels(['seven most\naccurate', 'other\nseven', 'overlapping\nwindow']); ax.set_yticks([-1, 0, 1, 2, 3]); ax.set_yticklabels(['0.1', '1', '10', '100', '>=1000'])
     ax.set_ylabel('Projected half-life (years)'); ax.set_title('Conditional projections, not forecasts')
     ax = axs[1]; letter(ax, 'B')
     mh = pd.DataFrame([(k, v) for k, v in RM['halflife_by_model_median_months'].items()], columns=['label', 'h']).merge(models[['label', 'cutoff']], on='label').sort_values('h')
     ax.barh(range(len(mh)), mh.h, color=STRONG_C); ax.set_yticks(range(len(mh))); ax.set_yticklabels(mh.label)
-    ax.set_xlabel('Median projected half-life, monthly series (months)'); ax.set_title('Monthly projections by model')
+    ax.set_xlabel('Median projected half-life (months)'); ax.set_title('Monthly projections by model')
     return fig
 def figS9():
     ms = pd.read_csv(f'{W}/results_rev/gss_item_mode_sensitivity.csv'); me = pd.DataFrame(RG['mode_reference_errors'])
     fig, axs = plt.subplots(1, 2, figsize=(FW, 2.6), gridspec_kw=dict(wspace=0.4))
     ax = axs[0]; letter(ax, 'A')
     ax.hist(ms.arm_gap_mean, bins=25, color=STRONG_C); ax.axvline(0, color=GREY, lw=0.6)
-    ax.set_xlabel('In-person-first minus web-first share (pp; 2022 and 2024 mean)'); ax.set_ylabel('Items'); ax.set_title('Randomized mode-sequence contrast by item')
+    ax.set_xlabel('In-person-first minus web-first share\n(pp; 2022 and 2024 mean)'); ax.set_ylabel('Items'); ax.set_title('Randomized mode-sequence contrast by item')
     ax = axs[1]; letter(ax, 'B')
     cols = [('mae_all', 'full sample'), ('mae_arm in-person first', 'in-person-first arm'), ('mae_arm web first', 'web-first arm')]
     for j, (col, lab) in enumerate(cols):
@@ -361,10 +365,10 @@ def figS10():
         ax.plot(x, d.mae.values, ls + mk, color=c, ms=2.6, lw=0.9)
         last = np.where(np.isfinite(d.mae.values))[0][-1]
         if mdl in ('gemini-4-neon', 'gemini-4-hydrogen', 'gpt-6.2-sol', 'gpt-6-luna'):
-            pts.append((6, d.mae.values[last], mdl.replace('gemini-4-', 'Gemini 4 ').replace('gpt-', 'GPT-').replace('neon', 'Neon').replace('hydrogen', 'Hydrogen').replace('-sol', ' Sol').replace('-luna', ' Luna'), c))
-    end_labels(ax, pts, 0.05)
+            pts.append((last, d.mae.values[last], mdl.replace('gemini-4-', 'Gemini 4 ').replace('gpt-', 'GPT-').replace('neon', 'Neon').replace('hydrogen', 'Hydrogen').replace('-sol', ' Sol').replace('-luna', ' Luna'), c))
+    end_labels(ax, pts, 0.065, x_text=6.3)
     ax.axvline(3.5, color=PRE_C, ls='--', lw=0.8)
-    ax.set_xticks(range(len(order))); ax.set_xticklabels(order, rotation=40, ha='right'); ax.set_xlim(-0.3, 8.6)
+    ax.set_xticks(range(len(order))); ax.set_xticklabels(order, rotation=40, ha='right'); ax.set_xlim(-0.3, 8.8); ax.set_ylim(0, 1.03)
     ax.set_xlabel('Months from documented cutoff to release'); ax.set_ylabel('Mean absolute error (series SD)')
     ax.set_title('Monthly error around the documented cutoff')
     ax.legend(handles=[Line2D([], [], color=GEM_C, marker='D', ms=2.6, label='Gemini 4'), Line2D([], [], color=GPT_C, marker='s', ms=2.6, label='GPT-6'),
@@ -384,4 +388,4 @@ FIGS = dict(Fig1=fig1, Fig2=fig2, Fig3=fig3, Fig4=fig4, FigS1=figS1, FigS2=figS2
 if __name__ == '__main__':
     style(); os.makedirs(OUTD, exist_ok=True)
     for name, fn in FIGS.items():
-        f = fn(); f.savefig(f'{OUTD}/{name}.png'); plt.close(f); print('saved', name)
+        f = fn(); f.savefig(f'{OUTD}/{name}.png', bbox_inches='tight', pad_inches=0.16); plt.close(f); print('saved', name)
