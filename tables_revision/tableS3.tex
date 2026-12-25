@@ -1,0 +1,21 @@
+\begin{table}[p]\centering\scriptsize
+\caption{\textbf{Monthly series, structure functions and half-lives.} $\sigma_0^2$: MSE of all models for months released 0 to 12 months before each model's cutoff (squared SD of the series over June 2013 to December 2022). $v^2$: $D(12)/12$ from 2013--2022; $v^2_{pre}$: from 2013--2019. $\alpha$: exponent of $D(k)\propto k^{\alpha}$ fitted over $k=1,\dots,12$ (1 for a random walk). Post/hist: $D(12)$ over 2023--2026 relative to 2013--2022. Half-lives in months: $h_{rw}=\sigma_0^2/v^2$; $h_{rw,pre}$ with $v^2_{pre}$; $h_D$: lag at which the structure function first reaches $\sigma_0^2$, linearly interpolated between integer lags with $D(0)=0$ (-- if not within 24 months); $h_{obs}$: least-squares fit of $\mathrm{MSE}(k)=\sigma_0^2(1+k/h)$ through the post-cutoff squared errors ($\infty$ if the fitted slope is not positive). Crossing: first post-cutoff horizon bin in which model-matched MSE reached twice the model-matched pre-cutoff MSE. Medians over all 16 series (infinite values ordered last): $h_{rw}$ 3.53, $h_{rw,pre}$ 18.8, $h_D$ 3.08, $h_{obs}$ 6.85 months; over the 13 series with finite $h_{obs}$: $h_{rw}$ 3.35, $h_{obs}$ 4.93 months (the values previously reported as 3.4 and 4.9).}
+\resizebox{\textwidth}{!}{\begin{tabular}{lp{5.2cm}rrrrrrrrrl}\toprule
+Series & Statistic & $\sigma_0^2$ & $v^2$ & $v^2_{pre}$ & $\alpha$ & Post/hist & $h_{rw}$ & $h_{rw,pre}$ & $h_D$ & $h_{obs}$ & Crossing\\\midrule
+sce\_delinq & Mean perceived probability of missing a minimum debt payment over the next three months & 0.95 & 0.104 & 0.082 & 0.47 & 0.64 & 9.1 & 11.6 & 5.1 & 78.6 & not within support \\
+sce\_earn & Median expected growth in one's own earnings over the next 12 months & 1.66 & 0.142 & 0.073 & 0.51 & 0.35 & 11.7 & 22.8 & 11.4 & $\infty$ & 6-9 \\
+sce\_food & Median expected change in the price of food over the next 12 months & 0.22 & 0.059 & 0.002 & 0.75 & 0.76 & 3.7 & 95.8 & 2.7 & 15.4 & not within support \\
+sce\_gas & Median expected change in the price of gas over the next 12 months & 0.65 & 0.136 & 0.034 & 0.42 & 0.50 & 4.8 & 18.8 & 1.4 & 4.9 & 6-9 \\
+sce\_home & Median expected US home price change over the next 12 months & 0.58 & 0.174 & 0.014 & 1.06 & 0.11 & 3.3 & 42.6 & 2.9 & 4.4 & 15-24 \\
+sce\_income & Median expected household income growth over the next 12 months (point prediction) & 0.09 & 0.115 & 0.044 & 0.62 & 0.12 & 0.8 & 2.1 & 0.3 & $\infty$ & not within support \\
+sce\_infl1y & Median one-year-ahead expected inflation rate among US household heads & 0.17 & 0.066 & 0.007 & 1.29 & 0.45 & 2.5 & 25.0 & 4.0 & 4.7 & 6-9 \\
+sce\_infl3y & Median three-year-ahead expected inflation rate among US household heads & 0.11 & 0.138 & 0.045 & 0.88 & 0.39 & 0.8 & 2.5 & 0.6 & 3.2 & 0-3 \\
+sce\_jobfind & Mean perceived probability of finding a job in the next three months if one lost one's job today & 1.74 & 0.133 & 0.055 & 0.92 & 0.70 & 13.0 & 31.6 & 13.1 & 2.9 & 6-9 \\
+sce\_joblose & Mean perceived probability of losing one's job in the next 12 months & 0.27 & 0.138 & 0.058 & 0.52 & 0.47 & 2.0 & 4.6 & 0.6 & 11.6 & not within support \\
+sce\_rates & Mean perceived probability of a higher average interest rate on savings accounts one year from now & 14.12 & 0.129 & 0.145 & 0.92 & 0.60 & 109.2 & 97.1 & -- & $\infty$ & not within support \\
+sce\_spend & Median expected household spending growth over the next 12 months (point prediction) & 0.22 & 0.067 & 0.019 & 0.77 & 0.09 & 3.4 & 12.1 & 2.9 & 7.9 & not within support \\
+sce\_stocks & Mean perceived probability that US stock prices will be higher one year from now & 2.28 & 0.143 & 0.082 & 0.78 & 0.65 & 16.0 & 27.9 & 18.3 & 5.8 & not within support \\
+sce\_unemp & Mean perceived probability that the US unemployment rate will be higher one year from now & 1.58 & 0.213 & 0.113 & 0.42 & 0.79 & 7.4 & 14.0 & 5.4 & 140.8 & not within support \\
+umich\_ics & Index of Consumer Sentiment (final monthly value; 1966 Q1 = 100) & 0.10 & 0.070 & 0.022 & 0.79 & 1.14 & 1.4 & 4.6 & 1.0 & 0.9 & 0-3 \\
+umich\_infl & Median expected change in prices during the next 12 months (year-ahead inflation expectations, final monthly value) & 0.18 & 0.061 & 0.009 & 0.88 & 4.39 & 2.9 & 18.9 & 3.2 & 1.4 & 0-3 \\
+\bottomrule\end{tabular}}\end{table}

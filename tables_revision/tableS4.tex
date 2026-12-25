@@ -1,0 +1,31 @@
+\begin{table}[p]\centering\scriptsize
+\caption{\textbf{GSS comparison of models with early and later documented reliable-knowledge cutoffs.} Early group: the four models with cutoffs before 22 May 2025 plus 30 days (two before the release, two nine days after). No model's training-data cutoff precedes the release. Estimates: mean over models of the mean over items of the change in absolute error, early minus later group (pp). Brackets, 95\% bootstrap intervals (2,000 replicates) resampling items (or clusters of items) and, independently, models within each group, unless stated.}
+\begin{tabular}{p{10.5cm}rl}\toprule Comparison & Estimate & 95\% interval\\\midrule
+Main: change in MAE, 2022 to 2024 (items and models resampled) & +0.12 & [$-$0.27, +0.51] \\
+\quad items resampled, models fixed & +0.12 & [$-$0.14, +0.38] \\
+\quad items resampled in 43 batteries & +0.12 & [$-$0.33, +0.59] \\
+\quad items resampled in 21 prompt batches & +0.12 & [$-$0.32, +0.59] \\
+No diffusion margin (2 vs 12 models) & +0.02 & [$-$0.53, +0.57] \\
+Reasoning-disabled models only (4 vs 6) & +0.17 & [$-$0.30, +0.63] \\
+Replicate-mean estimates & +0.08 & [$-$0.33, +0.49] \\
+Squared error (pp$^2$) & $-$0.57 & [$-$13.06, +12.22] \\
+Democrats & +0.44 & [$-$0.02, +0.94] \\
+Independents & +0.17 & [$-$0.37, +0.63] \\
+Republicans & $-$0.16 & [$-$0.83, +0.43] \\
+Within opus line: opus-4-5, opus-4-6 vs opus-4-7, opus-4-8, opus-5 & +0.34 & [$-$0.07, +0.74] \\
+Within sonnet line: sonnet-4-5 vs sonnet-4-6, sonnet-5 & $-$0.22 & [$-$0.81, +0.38] \\
+Within haiku line: haiku-4-5 vs haiku-5-5 & +0.28 & [$-$0.46, +0.95] \\
+Placebo: same groups, 2010-2012 & +0.10 & [$-$0.27, +0.47] \\
+Placebo: same groups, 2012-2014 & $-$0.02 & [$-$0.31, +0.27] \\
+Placebo: same groups, 2014-2016 & $-$0.03 & [$-$0.55, +0.47] \\
+Placebo: same groups, 2016-2018 & +0.06 & [$-$0.48, +0.54] \\
+Placebo: same groups, 2018-2021 & $-$0.35 & [$-$1.38, +0.54] \\
+Placebo: same groups, 2021-2022 & +0.05 & [$-$0.58, +0.64] \\
+Reference weight WTSSNRPS & +0.10 & \\
+Excluding 8 items with prompt defects & +0.15 & \\
+Exact permutation over 1,001 labelings: two-sided $P$ & 0.24 & \\
+Full-retrieval benchmark for the later group (pp) & 1.56 & \\
+Leave one model out: range & +0.04 to +0.19 & \\
+Coverage of 80\% intervals, early group: 2016--2022 / 2024 & 0.61 / 0.59 & \\
+Coverage of 80\% intervals, later group: 2016--2022 / 2024 & 0.75 / 0.71 & \\
+\bottomrule\end{tabular}\end{table}

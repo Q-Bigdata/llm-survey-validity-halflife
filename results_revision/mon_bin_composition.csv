@@ -1,0 +1,7 @@
+hb,n_rows,n_models,kbar,models
+0-3,664,14,1.3999493374285576,"fable-5, fable-5-1, haiku-4-5, haiku-5-5, opus-4-5, opus-4-6, opus-4-7, opus-4-8, opus-5, opus-5-5, sonnet-4-5, sonnet-4-6, sonnet-5, sonnet-5-5"
+3-6,516,14,4.253634039258829,"fable-5, fable-5-1, haiku-4-5, haiku-5-5, opus-4-5, opus-4-6, opus-4-7, opus-4-8, opus-5, opus-5-5, sonnet-4-5, sonnet-4-6, sonnet-5, sonnet-5-5"
+6-9,416,9,7.369478419084201,"fable-5, haiku-4-5, opus-4-5, opus-4-6, opus-4-7, opus-4-8, sonnet-4-5, sonnet-4-6, sonnet-5"
+9-12,240,5,10.39257555847569,"haiku-4-5, opus-4-5, opus-4-6, sonnet-4-5, sonnet-4-6"
+12-15,220,5,13.326962131167125,"haiku-4-5, opus-4-5, opus-4-6, sonnet-4-5, sonnet-4-6"
+15-24,224,4,17.16403463487892,"haiku-4-5, opus-4-5, opus-4-6, sonnet-4-5"

@@ -1,0 +1,15 @@
+model,cutoff,train_cutoff,thinking,released,label
+claude-sonnet-4-5-20250929,2025-01-31,2025-07-31,disabled,"September 29, 2025",sonnet-4-5
+claude-haiku-4-5-20251001,2025-02-28,2025-07-31,disabled,"October 15, 2025",haiku-4-5
+claude-opus-4-6,2025-05-31,2025-08-31,disabled,"February 5, 2026",opus-4-6
+claude-opus-4-5-20251101,2025-05-31,2025-08-31,disabled,"November 24, 2025",opus-4-5
+claude-sonnet-4-6,2025-08-31,2026-01-31,disabled,"February 17, 2026",sonnet-4-6
+claude-sonnet-5,2026-01-31,2026-01-31,disabled,"June 30, 2026",sonnet-5
+claude-fable-5,2026-01-31,2026-01-31,adaptive,"June 9, 2026",fable-5
+claude-opus-4-8,2026-01-31,2026-01-31,disabled,"May 28, 2026",opus-4-8
+claude-opus-4-7,2026-01-31,2026-01-31,disabled,"April 16, 2026",opus-4-7
+claude-opus-5,2026-05-31,2026-05-31,disabled,"July 24, 2026",opus-5
+claude-haiku-5-5,2026-06-30,2026-06-30,disabled,"October 7, 2026",haiku-5-5
+claude-sonnet-5-5,2026-06-30,2026-06-30,adaptive,"September 28, 2026",sonnet-5-5
+claude-opus-5-5,2026-06-30,2026-06-30,adaptive,"September 22, 2026",opus-5-5
+claude-fable-5-1,2026-06-30,2026-06-30,adaptive,"September 1, 2026",fable-5-1

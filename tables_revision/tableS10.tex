@@ -1,0 +1,23 @@
+\begin{table}[p]\centering\scriptsize
+\caption{\textbf{Interview mode, weights and sampling error in the GSS references.} Top: MAE (pp) of each group's estimates against reference values computed from all respondents, from respondents interviewed in person or by web (self-selected modes), and from the randomized in-person-first and web-first sequence arms (2022 and 2024; the 2021 wave had no in-person interviews and no sequence arms). Middle: by tercile of item sensitivity to the sequence arm (mean absolute arm difference, pp), ratio of each group's MAE on 2021, 2022 and 2024 to its MAE on 2010--2016, and the change in MAE (pp) and MSE (pp$^2$) from 2010--2016 to 2021--2024 (95\% item bootstrap). Bottom: median design effect of the 102 reference shares by wave (Taylor linearization with the GSS variance strata and primary sampling units) and mean design-based sampling variance (pp$^2$); mean absolute shift of reference values with alternative weights.}
+\begin{tabular}{llrrrrr}\toprule Wave & Models & All & In person & Web & In-person-first arm & Web-first arm\\\midrule
+2021 & 7 most accurate & 4.83 & -- & 5.17 & -- & -- \\
+2021 & other 7 & 7.06 & -- & 7.33 & -- & -- \\
+2022 & 7 most accurate & 4.37 & 4.47 & 5.95 & 4.35 & 4.50 \\
+2022 & other 7 & 6.54 & 6.85 & 7.52 & 6.76 & 6.59 \\
+2024 & 7 most accurate & 4.98 & 5.95 & 6.28 & 5.10 & 5.13 \\
+2024 & other 7 & 7.25 & 8.21 & 8.10 & 7.35 & 7.35 \\
+\bottomrule\end{tabular}\\[6pt]
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrll}\toprule Mode sensitivity & Models & 2021 & 2022 & 2024 & Change in MAE & Change in MSE\\\midrule
+low (1.1) & 7 most accurate & 1.49 & 1.50 & 1.52 & +1.20 [+0.70, +1.74] & +11.3 [+1.7, +20.6] \\
+low (1.1) & other 7 & 1.07 & 1.03 & 1.10 & +0.11 [$-$0.52, +0.71] & $-$4.1 [$-$15.8, +7.1] \\
+mid (2.1) & 7 most accurate & 1.94 & 1.42 & 1.97 & +2.05 [+1.29, +2.94] & +30.9 [+12.7, +55.4] \\
+mid (2.1) & other 7 & 1.25 & 1.04 & 1.30 & +0.91 [$-$0.00, +1.79] & +11.9 [$-$19.0, +51.4] \\
+high (3.9) & 7 most accurate & 1.91 & 1.85 & 1.99 & +2.60 [+1.59, +3.74] & +38.3 [+18.6, +63.1] \\
+high (3.9) & other 7 & 1.13 & 1.12 & 1.18 & +0.65 [$-$0.45, +1.82] & +3.9 [$-$32.2, +36.8] \\
+\bottomrule\end{tabular}}\\[6pt]
+\begin{tabular}{lrrrrrrrr}\toprule Wave & 2010 & 2012 & 2014 & 2016 & 2018 & 2021 & 2022 & 2024\\\midrule
+Design effect & 1.81 & 1.70 & 1.46 & 1.65 & 1.81 & 1.55 & 2.98 & 2.34\\
+Sampling variance (pp$^2$) & 2.83 & 2.74 & 1.86 & 1.90 & 2.53 & 1.37 & 3.18 & 2.53\\\bottomrule\end{tabular}\\[4pt]
+Reference shift with WTSSNRPS (all waves): 0.16 pp; with WTSSALL (2010--2018): 0.64 pp. Item-level Spearman correlation between the seven most accurate models' error increase and mode sensitivity: 0.24.
+\end{table}

@@ -1,0 +1,43 @@
+\begin{table}[p]\centering\scriptsize
+\caption{\textbf{Tracking of change, error decomposition and persistence.} Top: slope of estimated change on published change between consecutive waves (pooled OLS; 95\% item-cluster bootstrap) and the slope divided by the reliability of the published change, $\lambda=[\mathrm{Var}(\Delta y)-\overline{s^2_\Delta}]/\mathrm{Var}(\Delta y)$, with $s^2_\Delta$ the sum of the two waves' design-based sampling variances (correction for tracking population rather than published change; unstable when $\lambda$ is small). Middle: 2024 GSS MSE decomposed as $E[e_{22}^2]+E[(\Delta\hat y-\Delta y)^2]+2E[e_{22}(\Delta\hat y-\Delta y)]$ (pp$^2$), with mean squared estimated and published change. Mean squared distance of the 2024 estimate from candidate anchors (pp$^2$): all: own 2022 estimate 1.6, published 2022 72.1, published 2018 80.9, 1990--2018 mean 135.9; strong: own 2022 estimate 1.9, published 2022 39.3, published 2018 39.6, 1990--2018 mean 87.3; weak: own 2022 estimate 1.3, published 2022 105.0, published 2018 122.6, 1990--2018 mean 184.8. Bottom left: monthly post-cutoff MSE by horizon, decomposed into error at the last pre-cutoff month ($A^2$), error in estimated change and twice their covariance, with the MSE of carrying that month's own estimate forward. Bottom right: per-model monthly persistence comparison on identical series and months (95\% series bootstrap).}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllllllr}\toprule
+Waves & All: slope & corrected & 7 most accurate: slope & corrected & Other 7: slope & corrected & $\lambda$\\\midrule
+2010--2012 & 0.12 [0.05, 0.21] & 0.67 & 0.15 [0.06, 0.25] & 0.82 & 0.10 [0.02, 0.17] & 0.52 & 0.18 \\
+2012--2014 & 0.27 [0.19, 0.33] & 0.59 & 0.30 [0.22, 0.38] & 0.66 & 0.23 [0.16, 0.31] & 0.52 & 0.45 \\
+2014--2016 & 0.26 [0.20, 0.32] & 0.38 & 0.32 [0.26, 0.41] & 0.48 & 0.19 [0.14, 0.25] & 0.27 & 0.68 \\
+2016--2018 & 0.33 [0.26, 0.40] & 0.64 & 0.42 [0.33, 0.51] & 0.83 & 0.24 [0.17, 0.31] & 0.46 & 0.51 \\
+2018--2021 & 0.25 [0.19, 0.31] & 0.28 & 0.31 [0.24, 0.39] & 0.35 & 0.19 [0.14, 0.24] & 0.21 & 0.90 \\
+2021--2022 & 0.19 [0.13, 0.27] & 0.26 & 0.25 [0.16, 0.35] & 0.34 & 0.13 [0.09, 0.19] & 0.18 & 0.74 \\
+2022--2024 & 0.06 [$-$0.04, 0.17] & 0.12 & 0.11 [$-$0.03, 0.24] & 0.22 & 0.01 [$-$0.07, 0.09] & 0.02 & 0.50 \\
+\bottomrule\end{tabular}}\\[6pt]
+\begin{tabular}{lrrrrrr}\toprule Models & MSE 2024 & 2022 error & Missed change & Cross & Est. change$^2$ & Published change$^2$\\\midrule
+all 14 & 85.4 & 70.9 & 12.4 & +2.1 & 1.6 & 12.6 \\
+early cutoffs & 87.4 & 73.3 & 13.6 & +0.5 & 1.6 & 12.6 \\
+later cutoffs & 84.5 & 69.9 & 11.9 & +2.8 & 1.6 & 12.6 \\
+7 most accurate & 49.2 & 38.5 & 11.4 & $-$0.7 & 1.9 & 12.6 \\
+other 7 & 121.8 & 103.5 & 13.3 & +5.0 & 1.3 & 12.6 \\
+\bottomrule\end{tabular}\\[6pt]
+\begin{minipage}[t]{0.5\textwidth}\centering\begin{adjustbox}{max width=0.97\linewidth}\begin{tabular}{lrrrrr}\toprule Months & MSE & $A^2$ & Missed & Cross & Own carry\\\midrule
+0-3 & 1.68 & 1.55 & 0.51 & $-$0.39 & 1.78 \\
+3-6 & 1.54 & 1.44 & 0.61 & $-$0.51 & 1.74 \\
+6-9 & 1.52 & 1.43 & 0.80 & $-$0.71 & 1.84 \\
+9-12 & 2.26 & 2.00 & 1.29 & $-$1.03 & 2.81 \\
+12-15 & 2.51 & 2.07 & 1.79 & $-$1.35 & 2.96 \\
+15-24 & 3.23 & 2.82 & 2.14 & $-$1.73 & 3.12 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}\centering\begin{adjustbox}{max width=0.97\linewidth}\begin{tabular}{lrrrrl}\toprule Model & Months & Model & Persist. & Diff. & 95\% interval\\\midrule
+sonnet-4-5 & 21 & 1.928 & 1.203 & +0.725 & [$-$0.58, +2.08] \\
+haiku-4-5 & 20 & 7.102 & 0.983 & +6.119 & [+0.87, +11.96] \\
+opus-4-5 & 17 & 0.735 & 0.818 & $-$0.084 & [$-$0.92, +0.58] \\
+opus-4-6 & 17 & 0.603 & 0.818 & $-$0.216 & [$-$1.07, +0.32] \\
+sonnet-4-6 & 14 & 0.816 & 0.516 & +0.301 & [+0.06, +0.54] \\
+fable-5 & 9 & 0.555 & 0.574 & $-$0.019 & [$-$0.44, +0.34] \\
+opus-4-7 & 9 & 0.760 & 0.574 & +0.185 & [$-$0.53, +1.00] \\
+opus-4-8 & 9 & 0.687 & 0.574 & +0.112 & [$-$0.48, +0.76] \\
+sonnet-5 & 9 & 1.009 & 0.574 & +0.435 & [$-$0.18, +1.12] \\
+opus-5 & 5 & 0.675 & 0.247 & +0.428 & [+0.03, +0.94] \\
+fable-5-1 & 4 & 0.476 & 0.368 & +0.108 & [$-$0.16, +0.42] \\
+haiku-5-5 & 4 & 1.607 & 0.368 & +1.239 & [+0.03, +3.36] \\
+opus-5-5 & 4 & 5.244 & 0.368 & +4.876 & [$-$0.01, +14.66] \\
+sonnet-5-5 & 4 & 0.497 & 0.368 & +0.129 & [$-$0.15, +0.44] \\
+\bottomrule\end{tabular}\end{adjustbox}\end{minipage}\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[p]\centering\footnotesize
+\caption{\textbf{Elicitation completeness and repeatability.} A request was valid when its response parsed as JSON containing every requested item or series and was not truncated; invalid requests were retried up to three more times (four attempts in all). Three GSS requests to claude-sonnet-5-5 failed all four attempts because of one typographical error (an interval closed with ``\}'' instead of ``]''); their first responses were repaired by a regular expression that altered no number. Two GSS requests remained unusable: claude-sonnet-5 batch b14 (replicate 1; five items lost in all eight waves for that model) and claude-sonnet-5-5 batch b06 (replicate 2 only). The unusable monthly request was a repeated refusal by claude-haiku-5-5 (replicate 3 of group g0; text S5). One accepted batch (claude-opus-4-7, b19) returned 29 point estimates without intervals, which count as point estimates but not in interval coverage.}
+\begin{tabular}{lrrrr}\toprule
+Task & Requests & Valid & Repaired & Unusable\\\midrule
+GSS (14 models, 21 batches, 1--2 replicates) & 448 & 443 & 3 & 2\\
+Monthly (14 models, 4 groups, 3 replicates) & 168 & 167 & 0 & 1\\
+Total & 616 & 610 & 3 & 3\\\bottomrule
+\end{tabular}\\[8pt]
+\begin{tabular}{lr}\toprule Repeatability & Value\\\midrule
+GSS replicate correlation (5,784 pairs) / mean absolute difference (pp) & 0.974 / 1.99\\
+\quad mean absolute difference, 7 most accurate / other 7 (pp) & 1.16 / 2.82\\
+\quad correlation of the two replicates' 2022--2024 changes & 0.82\\
+GSS MSE, replicate 1 / mean of two replicates, replicated batches (pp$^2$) & 65.9 / 56.1\\
+\quad implied decoding variance (pp$^2$) and share of replicate-1 MSE & 19.5, 0.30\\
+Monthly MSE, replicate 1 / mean of three replicates, all months (SD$^2$) & 1.70 / 1.22\\
+\quad post-cutoff months & 1.91 / 1.80\\\bottomrule
+\end{tabular}\end{table}

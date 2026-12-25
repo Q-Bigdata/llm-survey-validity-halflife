@@ -1,0 +1,15 @@
+model,label,cutoff_t,empirical_tau,self_report_t,boundary
+claude-fable-5,fable-5,24312,24303,24305.0,False
+claude-fable-5-1,fable-5-1,24317,24307,24310.0,False
+claude-haiku-4-5-20251001,haiku-4-5,24301,24299,24297.0,False
+claude-haiku-5-5,haiku-5-5,24317,24279,24302.0,True
+claude-opus-4-5-20251101,opus-4-5,24304,24279,24297.0,True
+claude-opus-4-6,opus-4-6,24304,24312,24303.0,False
+claude-opus-4-7,opus-4-7,24312,24305,24299.0,False
+claude-opus-4-8,opus-4-8,24312,24304,24305.0,False
+claude-opus-5,opus-5,24316,24308,24305.0,False
+claude-opus-5-5,opus-5-5,24317,24311,24307.0,False
+claude-sonnet-4-5-20250929,sonnet-4-5,24300,24283,24297.0,False
+claude-sonnet-4-6,sonnet-4-6,24307,24279,24299.0,True
+claude-sonnet-5,sonnet-5,24312,24279,24299.0,True
+claude-sonnet-5-5,sonnet-5-5,24317,24311,24308.5,False

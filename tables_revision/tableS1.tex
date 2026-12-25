@@ -1,0 +1,20 @@
+\begin{table}[p]\centering\scriptsize
+\caption{\textbf{Models, documented dates and accuracy.} Dates as documented by the developer (accessed 18 October 2026); model identifier as sent to and returned by the interface. Thinking: reasoning disabled where the model allows it, otherwise adaptive. GSS: MAE and MSE over 102 items on the 2010--2016 (m) and 2021--2024 (r) waves (pp, pp$^2$); $\Delta$: recent minus mature MAE; $n_m$, $n_r$: simple-random-sampling MSE equivalents $\overline{p(1-p)}/\overline{e^2}$ (descriptive; see text S1); MSE$_{24}$: 2024 GSS MSE (persistence: 12.6 pp$^2$). Monthly (squared series SD): MSE$_m$ on months released more than 18 months before the cutoff; MSE$_{post}$ after the cutoff; Pers.: MSE of carrying forward the last value released before the model's cutoff on the same series and months; Diff.: MSE$_{post}$ minus Pers. (intervals in table S8).}
+\resizebox{\textwidth}{!}{\begin{tabular}{llllllrrrrrrrrrrr}\toprule
+&&\multicolumn{3}{c}{Documentation} & \multicolumn{8}{c}{GSS} & \multicolumn{4}{c}{Monthly}\\\cmidrule(lr){3-5}\cmidrule(lr){6-13}\cmidrule(lr){14-17}
+Model & Identifier & Reliable & Training & Thinking & MAE$_m$ & MAE$_r$ & $\Delta$ & MSE$_m$ & MSE$_r$ & $n_m$ & $n_r$ & MSE$_{24}$ & MSE$_m$ & MSE$_{post}$ & Pers. & Diff.\\\midrule
+sonnet-4-5 & claude-sonnet-4-5-20250929 & Jan 2025 & Jul 2025 & disabled & 5.00 & 5.88 & +0.88 & 57.9 & 70.1 & 35 & 29 & 70.1 & 2.23 & 1.93 & 1.20 & +0.72 \\
+haiku-4-5 & claude-haiku-4-5-20251001 & Feb 2025 & Jul 2025 & disabled & 9.10 & 8.54 & $-$0.55 & 150.7 & 131.7 & 14 & 15 & 144.6 & 6.15 & 7.10 & 0.98 & +6.12 \\
+opus-4-5 & claude-opus-4-5-20251101 & May 2025 & Aug 2025 & disabled & 3.55 & 5.33 & +1.79 & 34.2 & 65.2 & 60 & 31 & 70.2 & 2.20 & 0.73 & 0.82 & $-$0.08 \\
+opus-4-6 & claude-opus-4-6 & May 2025 & Aug 2025 & disabled & 3.30 & 5.55 & +2.24 & 23.8 & 62.2 & 86 & 33 & 64.9 & 1.42 & 0.60 & 0.82 & $-$0.22 \\
+sonnet-4-6 & claude-sonnet-4-6 & Aug 2025 & Jan 2026 & disabled & 4.94 & 5.39 & +0.45 & 58.9 & 67.4 & 35 & 30 & 69.7 & 2.03 & 0.82 & 0.52 & +0.30 \\
+fable-5 & claude-fable-5 & Jan 2026 & Jan 2026 & adaptive & 2.10 & 3.92 & +1.82 & 9.4 & 30.9 & 217 & 66 & 31.9 & 0.18 & 0.56 & 0.57 & $-$0.02 \\
+opus-4-7 & claude-opus-4-7 & Jan 2026 & Jan 2026 & disabled & 3.44 & 5.11 & +1.68 & 35.4 & 55.7 & 58 & 37 & 58.6 & 0.10 & 0.76 & 0.57 & +0.19 \\
+opus-4-8 & claude-opus-4-8 & Jan 2026 & Jan 2026 & disabled & 3.40 & 5.80 & +2.40 & 25.1 & 60.0 & 82 & 34 & 63.5 & 0.28 & 0.69 & 0.57 & +0.11 \\
+sonnet-5 & claude-sonnet-5 & Jan 2026 & Jan 2026 & disabled & 6.17 & 7.42 & +1.24 & 116.6 & 136.2 & 18 & 15 & 146.6 & 2.97 & 1.01 & 0.57 & +0.43 \\
+opus-5 & claude-opus-5 & May 2026 & May 2026 & disabled & 2.99 & 4.99 & +2.00 & 25.7 & 59.5 & 80 & 34 & 64.7 & 0.12 & 0.67 & 0.25 & +0.43 \\
+fable-5-1 & claude-fable-5-1 & Jun 2026 & Jun 2026 & adaptive & 2.01 & 3.96 & +1.96 & 7.6 & 29.1 & 269 & 70 & 32.1 & 0.05 & 0.48 & 0.37 & +0.11 \\
+haiku-5-5 & claude-haiku-5-5 & Jun 2026 & Jun 2026 & disabled & 11.23 & 10.81 & $-$0.42 & 292.9 & 258.4 & 7 & 8 & 264.4 & 2.00 & 1.61 & 0.37 & +1.24 \\
+opus-5-5 & claude-opus-5-5 & Jun 2026 & Jun 2026 & adaptive & 2.19 & 3.75 & +1.56 & 9.2 & 26.3 & 223 & 77 & 28.9 & 6.43 & 5.24 & 0.37 & +4.88 \\
+sonnet-5-5 & claude-sonnet-5-5 & Jun 2026 & Jun 2026 & adaptive & 4.82 & 5.30 & +0.49 & 70.7 & 80.0 & 29 & 25 & 87.9 & 0.29 & 0.50 & 0.37 & +0.13 \\
+\bottomrule\end{tabular}}\end{table}

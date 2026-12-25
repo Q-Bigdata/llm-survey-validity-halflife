@@ -1,0 +1,26 @@
+\begin{table}[p]\centering\scriptsize
+\caption{\textbf{Replication with two other developers' models.} Six models reached through the developers' command-line agents (Antigravity CLI for Gemini, Codex CLI for GPT) with reasoning effort low and the original prompts (text S6). Documented knowledge cutoffs from the developers' model pages (accessed 20 December 2026). Of 200 requests (including the harness check), all were usable; 240 attempts were made, none used a tool, and five replies were repaired by the documented bracket rule (all from Claude Sonnet 5.5 through Antigravity). Top: GSS MAE on 2010--2016 (m) and 2021--2024 (r) waves (pp), ratio, change in MSE (pp$^2$) with 95\% item-bootstrap intervals (2,000 replicates), MSE on the 2024 wave (persistence: 12.6 pp$^2$) and coverage of 80\% intervals on 2010--2016 and 2024. Group rows average over models; the six models' change in MSE was $-$13.0 [$-$22.4, $-$4.4] pp$^2$ relative to the seven most accurate Claude models. Tracking of 2022--2024 change (slope of estimated on published change): six models 0.13 [$-$0.04, +0.29] (corrected for sampling error, 0.25); 2024 MSE of the six = 53.1 (2022 error) + 12.3 (missed change) + +2.9 (cross) pp$^2$. Bottom: monthly MSE (SD$^2$) on months released more than 18 months before the documented cutoff, 0--12 months before and after; months after the cutoff that were scored; within-model step (absolute error 0--3 months after minus 6--0 months before, series bootstrap); calendar-matched step relative to Claude models whose cutoff (30 June 2026) follows the window (possible only for the March-2026 cutoffs); MSE minus that of carrying forward the last value released before the cutoff on the same months (series bootstrap); interval score of the model and of persistence intervals; coverage after the cutoff.}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllrrllrl}\toprule
+Model & CLI model & Cutoff & MAE$_m$ & MAE$_r$ & Ratio & $\Delta$MSE & MSE$_{24}$ & Coverage\\\midrule
+Gemini 4 Neon & gemini-4-neon-low & 2026-03 & 2.09 & 3.40 & 1.63 [1.32, 1.98] & +15.8 [+6.1, +27.3] & 28.5 & 0.91/0.81 \\
+Gemini 4 Hydrogen & gemini-4-hydrogen-low & 2026-03 & 2.29 & 3.69 & 1.61 [1.35, 1.89] & +17.9 [+7.9, +28.8] & 33.5 & 0.93/0.82 \\
+GPT-6.3 Astra & gpt-6.3-astra & 2026-05 & 2.57 & 3.74 & 1.46 [1.21, 1.73] & +12.3 [+3.6, +21.7] & 27.0 & 0.91/0.86 \\
+GPT-6.2 Sol & gpt-6.2-sol & 2026-06 & 3.39 & 4.71 & 1.39 [1.17, 1.61] & +23.7 [+7.8, +44.4] & 53.1 & 0.89/0.89 \\
+GPT-6.1 Terra & gpt-6.1-terra & 2026-06 & 4.46 & 5.59 & 1.25 [1.08, 1.45] & +26.3 [+9.1, +45.3] & 71.0 & 0.82/0.81 \\
+GPT-6 Luna & gpt-6-luna & 2026-05 & 9.32 & 9.51 & 1.02 [0.91, 1.15] & $-$13.0 [$-$53.4, +27.1] & 196.5 & 0.46/0.52 \\
+\midrule
+Gemini 4 (2 models) & & & 2.19 & 3.55 & 1.62 [1.37, 1.91] & +16.8 [+7.8, +27.1] & & \\
+GPT-6 (4 models) & & & 4.94 & 5.89 & 1.28 [1.14, 1.42] & +12.3 [$-$3.0, +29.6] & & \\
+All six & & & 4.02 & 5.11 & 1.39 [1.23, 1.57] & +13.8 [+1.6, +27.5] & & \\
+Claude, seven most accurate & & & 2.77 & 4.72 & 1.73 & +26.8 & & \\
+Claude, other seven & & & 6.40 & 6.95 & 1.14 & +3.9 & & \\
+\bottomrule\end{tabular}}\\[8pt]
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrllll r}\toprule
+Model & MSE$_{<-18}$ & MSE$_{-12..0}$ & MSE$_{post}$ & Months & Step (within) & Step (calendar) & vs persistence & Interval score & Cov.\\\midrule
+Gemini 4 Neon & 0.008 & 0.018 & 0.520 & 7 & +0.44 [+0.26, +0.65] & +0.16 [+0.09, +0.24] & +0.09 [+0.00, +0.19] & 2.8 / 2.2 & 0.95 \\
+Gemini 4 Hydrogen & 0.010 & 0.221 & 0.862 & 7 & +0.33 [+0.13, +0.56] & +0.05 [$-$0.04, +0.13] & +0.43 [+0.16, +0.72] & 3.7 / 2.2 & 0.94 \\
+GPT-6.3 Astra & 0.488 & 0.701 & 0.514 & 5 & +0.09 [$-$0.15, +0.26] & -- & +0.29 [+0.01, +0.60] & 3.1 / 1.8 & 0.97 \\
+GPT-6.2 Sol & 2.623 & 1.999 & 1.641 & 5 & +0.08 [$-$0.11, +0.23] & -- & +1.39 [+0.18, +3.75] & 4.4 / 1.9 & 0.93 \\
+GPT-6.1 Terra & 0.230 & 0.488 & 0.534 & 5 & +0.07 [$-$0.08, +0.22] & -- & +0.29 [+0.04, +0.58] & 4.4 / 1.9 & 1.00 \\
+GPT-6 Luna & 0.321 & 0.677 & 0.980 & 5 & +0.08 [$-$0.09, +0.24] & -- & +0.75 [+0.32, +1.23] & 5.2 / 1.8 & 0.83 \\
+\bottomrule\end{tabular}}\end{table}

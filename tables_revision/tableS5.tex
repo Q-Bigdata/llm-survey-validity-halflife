@@ -1,0 +1,47 @@
+{\scriptsize\begin{longtable}{p{10.3cm}rl}
+\caption{\textbf{Monthly series: error around the documented cutoff.} Outcome: absolute error in SD of the series over June 2013 to December 2022, unless stated. Two-way FE: model-by-series and series-by-month fixed effects with a step $\mathbf{1}(k>0)$ and a slope change $\max(0,k)$ in event time $k$, both identified with staggered cutoffs (text S2). Not-yet-treated: change in error from the three months before a cohort's first post-cutoff target, relative to the same change among models whose cutoff had not yet been reached in that month, averaged over cohorts (text S2). Brackets, 95\% bootstrap intervals resampling series and models (300 replicates for two-way FE, 200 for not-yet-treated, 1,000 otherwise; series only for fixed cohorts).}\\\toprule Quantity & Estimate & 95\% interval\\\midrule\endfirsthead
+\toprule Quantity & Estimate & 95\% interval\\\midrule\endhead
+Within model and series: 0--3 months after vs 6--0 months before (published) & +0.147 & [+0.04, +0.28] \\
+Within model and series: 6--0 months before vs more than 18 months before & +0.009 & [$-$0.21, +0.20] \\
+Two-way FE, reliable-knowledge cutoff, absolute error: step & +0.133 & [$-$0.06, +0.32] \\
+\quad slope change per month & $-$0.014 & [$-$0.04, +0.01] \\
+Two-way FE, reliable-knowledge cutoff, squared error: step & +0.020 & [$-$0.87, +0.74] \\
+\quad slope change per month & $-$0.030 & [$-$0.21, +0.11] \\
+Two-way FE, training-data cutoff, absolute error: step & +0.073 & [$-$0.08, +0.22] \\
+\quad slope change per month & $-$0.018 & [$-$0.05, +0.01] \\
+Two-way FE, training-data cutoff, squared error: step & $-$0.067 & [$-$0.70, +0.48] \\
+\quad slope change per month & $-$0.031 & [$-$0.22, +0.14] \\
+Two-way FE, self-reported horizon, absolute error: step & +0.092 & [$-$0.04, +0.24] \\
+\quad slope change per month & +0.001 & [$-$0.02, +0.02] \\
+Two-way FE, self-reported horizon, squared error: step & $-$0.025 & [$-$0.98, +0.58] \\
+\quad slope change per month & $-$0.009 & [$-$0.16, +0.10] \\
+Two-way FE, reliable cutoff, step only & +0.087 & [$-$0.15, +0.35] \\
+Two-way FE, reliable cutoff, slope change only & $-$0.009 & [$-$0.04, +0.02] \\
+Not-yet-treated comparison (reliable cutoff), pre (e<=-4, placebo) & $-$0.050 & [$-$0.17, +0.05] \\
+Not-yet-treated comparison (reliable cutoff), e 0-2 & +0.063 & [$-$0.04, +0.17] \\
+Not-yet-treated comparison (reliable cutoff), e 3-5 & +0.037 & [$-$0.19, +0.22] \\
+Not-yet-treated comparison (reliable cutoff), e 6-11 & +0.030 & [$-$0.24, +0.29] \\
+Not-yet-treated comparison (reliable cutoff), e >=12 & +0.118 & [$-$0.35, +0.51] \\
+Not-yet-treated comparison (training cutoff), pre (e<=-4, placebo) & $-$0.137 & [$-$0.27, $-$0.04] \\
+Not-yet-treated comparison (training cutoff), e 0-2 & $-$0.090 & [$-$0.20, +0.03] \\
+Not-yet-treated comparison (training cutoff), e 3-5 & $-$0.107 & [$-$0.31, +0.07] \\
+Not-yet-treated comparison (training cutoff), e 6-11 & $-$0.235 & [$-$0.62, +0.15] \\
+Fixed cohort early (cutoff Jan-Aug 2025; 5 models), 0..3 vs $-6$..0 & +0.189 & [+0.01, +0.44] \\
+Fixed cohort early (cutoff Jan-Aug 2025; 5 models), 3..6 vs $-6$..0 & +0.073 & [$-$0.13, +0.27] \\
+Fixed cohort early (cutoff Jan-Aug 2025; 5 models), 6..9 vs $-6$..0 & +0.105 & [$-$0.16, +0.34] \\
+Fixed cohort early (cutoff Jan-Aug 2025; 5 models), 9..12 vs $-6$..0 & +0.153 & [$-$0.11, +0.40] \\
+Fixed cohort Jan 2026 (4 models), 0..3 vs $-6$..0 & +0.187 & [+0.05, +0.36] \\
+Fixed cohort Jan 2026 (4 models), 3..6 vs $-6$..0 & +0.300 & [+0.10, +0.49] \\
+Fixed cohort Jan 2026 (4 models), 6..9 vs $-6$..0 & +0.192 & [$-$0.00, +0.41] \\
+Composition of post-cutoff bins (months): 0-3: 14 models, 664 rows ; 3-6: 14 models, 516 rows ; 6-9: 9 models, 416 rows ; 9-12: 5 models, 240 rows ; 12-15: 5 models, 220 rows ; 15-24: 4 models, 224 rows & & \\
+Hinge on calendar-adjusted squared error: at lower search bound & 9 of 14 & \\
+\quad median break minus cutoff, 5 interior fits (months) & $-$11.0 & \\
+Self-reported latest month minus cutoff, median (months) & $-$7.5 & \\
+Held-out clock comparison (1,400): best fit by estimated break / self-report / cutoff & 682 / 486 / 232 & \\
+\quad mean held-out squared error relative to cutoff: estimated break / self-report & 0.985 / 0.990 & \\
+Sensitivity, all: within-model step / two-way FE step / post MSE / persistence MSE & +0.15 / +0.13 / 1.91 / 0.74 & \\
+Sensitivity, excl opus-5-5: within-model step / two-way FE step / post MSE / persistence MSE & +0.15 / +0.13 / 1.82 / 0.75 & \\
+Sensitivity, excl sce\_rates: within-model step / two-way FE step / post MSE / persistence MSE & +0.16 / +0.17 / 1.46 / 0.75 & \\
+Sensitivity, excl gas and food: within-model step / two-way FE step / post MSE / persistence MSE & +0.15 / +0.16 / 2.06 / 0.75 & \\
+Sensitivity, reasoning disabled only: within-model step / two-way FE step / post MSE / persistence MSE & +0.16 / +0.13 / 2.00 / 0.79 & \\
+\bottomrule\end{longtable}}
