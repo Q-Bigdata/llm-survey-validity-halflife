@@ -29,7 +29,7 @@ To re-run staging and parsing from raw survey microdata, download the two non-re
 |---|---|---|
 | `GSS_stata.zip` (GSS 1972–2024 Cumulative File, Release 3a, Stata) | https://gss.norc.org | `8af30b0e859b9f9cca51400fe5a190c3` |
 | `frbny-sce-data.xlsx` (NY Fed SCE public workbook through Nov 2026; scored through Sep 2026) | https://www.newyorkfed.org/microeconomics/sce | `f9344d68882912545cb208cd2b996289` |
-| `UMCSENT.csv` / `MICH.csv` (Michigan ICS & inflation expectations via FRED; copies in `derived_data/`) | https://fred.stlouisfed.org | `8cd8b0c3734f7f3caff2e8fb428e37e` / `cc7da20de05fe4cd26dcfbb948bee3e3` |
+| `UMCSENT.csv` / `MICH.csv` (Michigan ICS & inflation expectations via FRED; copies in `derived_data/`) | https://fred.stlouisfed.org | `8cd8b0c3734f7f3caff2e8fb0428e37e` / `cc7da20de05fe4cd26dcfbb948bee3e3` |
 
 ## Environment
 
